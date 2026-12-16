@@ -32,7 +32,6 @@ def test_validate_plan_rejects_empty_plan():
     assert validate_plan(empty_plan) is False
 
 
-def test_generate_week_plan_deterministic():
-    plan1 = generate_week_plan(["monday"], ["breakfast"])
-    plan2 = generate_week_plan(["monday"], ["breakfast"])
-    assert plan1["meals"][0]["dish"] == plan2["meals"][0]["dish"]
+def test_generate_week_plan_returns_valid_dishes():
+    plan = generate_week_plan(["monday"], ["breakfast"])
+    assert plan["meals"][0]["dish"] in DISH_DB["breakfast"]
