@@ -1,0 +1,10 @@
+{
+  "name": "meal-planner",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend run test && cd backend && pytest tests/ -v",
+    "lint": "npm --prefix frontend run lint && cd backend && ruff check app.py planner.py tests/"
+  }
+}

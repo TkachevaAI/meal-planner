@@ -1,0 +1,105 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meal Planner API",
+    "version": "1.0.0",
+    "description": "API для планирования меню на неделю"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Проверка состояния сервера",
+        "responses": {
+          "200": {
+            "description": "Сервер работает",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plan/default": {
+      "get": {
+        "summary": "Получить меню на неделю по умолчанию",
+        "responses": {
+          "200": {
+            "description": "План на неделю",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WeekPlan" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plan": {
+      "post": {
+        "summary": "Сгенерировать план по заданным параметрам",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PlanRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Сгенерированный план",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/WeekPlan" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Meal": {
+        "type": "object",
+        "properties": {
+          "day": { "type": "string", "example": "monday" },
+          "meal_type": { "type": "string", "example": "breakfast" },
+          "dish": { "type": "string", "example": "Овсянка" }
+        }
+      },
+      "WeekPlan": {
+        "type": "object",
+        "properties": {
+          "week_id": { "type": "string", "example": "current" },
+          "meals": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Meal" }
+          }
+        }
+      },
+      "PlanRequest": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["monday", "tuesday"]
+          },
+          "meal_types": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["breakfast", "lunch", "dinner"]
+          }
+        }
+      }
+    }
+  }
+}
