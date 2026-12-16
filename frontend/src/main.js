@@ -32,7 +32,7 @@ export function renderPlan(plan) {
     byDay[m.day][m.meal_type] = m.dish;
   });
 
-  let html = '<table><thead><tr><th>День</th><th>Завтрак</th><th>Обед</th><th>Ужин</th></tr></thead><tbody>';
+  let html = '<div class="table-wrap"><table><thead><tr><th>День</th><th>Завтрак</th><th>Обед</th><th>Ужин</th></tr></thead><tbody>';
   daysOrder.forEach((day) => {
     const dayMeals = byDay[day] || {};
     html += `<tr><td>${daysRu[day]}</td>`;
@@ -41,7 +41,7 @@ export function renderPlan(plan) {
     });
     html += '</tr>';
   });
-  html += '</tbody></table>';
+  html += '</tbody></table></div>';
   return html;
 }
 
@@ -51,7 +51,6 @@ export async function fetchPlan(baseUrl) {
   return resp.json();
 }
 
-// Инициализация DOM (только если элементы существуют в документе)
 if (typeof document !== 'undefined') {
   const serverUrlInput = document.getElementById('serverUrl');
   const saveBtn = document.getElementById('saveUrl');
@@ -67,29 +66,30 @@ if (typeof document !== 'undefined') {
       const url = serverUrlInput.value.trim();
       if (!url) {
         saveStatus.textContent = 'Введите адрес';
-        saveStatus.className = 'error';
+        saveStatus.className = 'status error';
         return;
       }
       saveServerUrl(url);
       saveStatus.textContent = 'Сохранено!';
-      saveStatus.className = 'success';
+      saveStatus.className = 'status success';
       setTimeout(() => {
         saveStatus.textContent = '';
+        saveStatus.className = 'status';
       }, 2000);
     });
 
     generateBtn.addEventListener('click', async () => {
       const baseUrl = getServerUrl() || normalizeUrl(serverUrlInput.value);
       if (!baseUrl) {
-        resultDiv.innerHTML = '<p class="error">Сначала сохраните адрес сервера.</p>';
+        resultDiv.innerHTML = '<div class="error-box">Сначала сохраните адрес сервера.</div>';
         return;
       }
-      resultDiv.innerHTML = '<p>Загрузка...</p>';
+      resultDiv.innerHTML = '<div class="loading"><span class="spinner"></span>Загрузка...</div>';
       try {
         const plan = await fetchPlan(baseUrl);
         resultDiv.innerHTML = renderPlan(plan);
       } catch (err) {
-        resultDiv.innerHTML = `<p class="error">Ошибка: ${err.message}. Убедитесь, что сервер запущен по адресу ${baseUrl}</p>`;
+        resultDiv.innerHTML = `<div class="error-box">Ошибка: ${err.message}. Убедитесь, что сервер запущен по адресу ${baseUrl}</div>`;
       }
     });
   }
