@@ -27,6 +27,11 @@ jobs:
           cd frontend
           npm ci
           npm run build
+      - name: Copy docs into dist
+        run: |
+          mkdir -p frontend/dist/docs
+          cp docs/index.html frontend/dist/docs/index.html
+          cp docs/openapi.json frontend/dist/docs/openapi.json
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
