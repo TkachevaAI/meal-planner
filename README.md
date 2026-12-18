@@ -1,0 +1,18 @@
+Meal Planner — Планировщик меню на неделю
+Приложение для планирования меню на неделю. Состоит из серверной части на Python (Flask) и веб-интерфейса на JavaScript.
+
+Docker-образ сервера
+
+Образ сервера доступен в GitHub Container Registry:
+
+docker pull ghcr.io/tkachevaai/meal-planner-backend:latest
+
+Запуск сервера
+
+docker run -d -p 8000:8000 --name meal-planner ghcr.io/tkachevaai/meal-planner-backend:latest
+
+После запуска сервер доступен по адресу http://localhost:8000.
+
+Документация API (Swagger UI) доступна по ссылке:
+
+https://tkachevaai.github.io/meal-planner/docs/
